@@ -275,7 +275,7 @@
                     <div class="contact-form">
                         <!-- Right Side: Compact Form -->
                         <div class="contact-form" style="flex: 1; min-width: 300px;">
-                            <form id="library-form" action="https://api.staticforms.xyz/submit" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <form action="https://api.staticforms.xyz/submit" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
                             
                             <!-- StaticForms required fields -->
                             <input type="hidden" name="accessKey" value="sf_14ff752dd8bb6aa716e4ecf7">
@@ -316,14 +316,16 @@
                             <!-- Wishlist Link -->
                             <label for="wishlist">Wishlist Link</label>
                             <input type="url" id="wishlist" name="wishlist" placeholder="https://example.com/wishlist" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
-                            
-                            <!-- Document Upload -->
-                            <label for="document">Proof of Authorization - Letter from your acting director, president, or principal on offical letterhead stating you are authorized to submit for donations.  (PDF or Word, max 4 MB)</label>
-                            <input type="file" id="document" name="document" accept=".pdf,.doc,.docx" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
 
                             <!-- Note -->
                             <label for="note">Note</label>
                             <textarea id="note" name="note" placeholder="Additional info..." rows="3" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+
+                            <!-- Proof of Authorization Note -->
+                            <div style="padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid #ccc; background-color: #f8f9fa;">
+                                <p style="margin-bottom: 0.5rem;"><strong>Proof of Authorization:</strong> Please email a letter from your acting director, president, or principal, on official letterhead, stating that you are authorized to submit for donations (PDF or Word) to <a href="mailto:info@thebookbridge.org?subject=Proof%20of%20Authorization">info@thebookbridge.org</a>.</p>
+                                <p style="margin: 0;">If you don't email it, you will be asked to provide it before your link goes live on the website.</p>
+                            </div>
 
                             <!-- Submit Button -->
                             <button type="submit" style="padding: 0.75rem; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer;">
@@ -331,25 +333,6 @@
                             </button>
 
                             </form>
-
-                            <script>
-                            (function () {
-                                var input = document.getElementById('document');
-                                var maxBytes = 4 * 1024 * 1024;
-
-                                input.addEventListener('change', function () {
-                                    var file = input.files[0];
-                                    var message = '';
-                                    if (file && !/\.(pdf|docx?)$/i.test(file.name)) {
-                                        message = 'Please choose a PDF or Word document.';
-                                    } else if (file && file.size > maxBytes) {
-                                        message = 'That file is over 4 MB. Please choose a smaller one.';
-                                    }
-                                    input.setCustomValidity(message);
-                                    input.reportValidity();
-                                });
-                            })();
-                            </script>
                         </div>
                     </div>
                 </div>
@@ -357,7 +340,7 @@
         </div>
     </div>
     <!-- Contact Form Section for StaticForms End -->
-
+     
     <!-- Footer Start -->
     <div class="container-fluid position-relative overlay-top bg-dark text-white-50 py-5" style="margin-top: 90px;">
         <div class="container mt-5 pt-5">
