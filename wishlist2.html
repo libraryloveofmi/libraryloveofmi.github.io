@@ -240,7 +240,7 @@
     </div>
     <!-- Courses End -->
 
-    <!-- Contact Form Section for StaticForms -->
+<!-- Contact Form Section for StaticForms -->
         <div class="container-fluid py-5">
         <div class="container py-5">
             <div class="row align-items-center">
@@ -275,7 +275,7 @@
                     <div class="contact-form">
                         <!-- Right Side: Compact Form -->
                         <div class="contact-form" style="flex: 1; min-width: 300px;">
-                            <form action="https://api.staticforms.xyz/submit" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <form id="library-form" action="https://api.staticforms.xyz/submit" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 1rem;">
                             
                             <!-- StaticForms required fields -->
                             <input type="hidden" name="accessKey" value="sf_14ff752dd8bb6aa716e4ecf7">
@@ -294,7 +294,7 @@
                             </div>
 
                             <!-- Email -->
-                            <label for="email">Email</label>
+                            <label for="email">Email (Use your official email)</label>
                             <input type="email" id="email" name="email" placeholder="you@example.com" required style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
 
                             <!-- Library -->
@@ -316,6 +316,10 @@
                             <!-- Wishlist Link -->
                             <label for="wishlist">Wishlist Link</label>
                             <input type="url" id="wishlist" name="wishlist" placeholder="https://example.com/wishlist" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
+                            
+                            <!-- Document Upload -->
+                            <label for="document">Proof of Authorization - Letter from your acting director, president, or principal on offical letterhead stating you are authorized to submit for donations.  (PDF or Word, max 4 MB)</label>
+                            <input type="file" id="document" name="document" accept=".pdf,.doc,.docx" style="padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc;">
 
                             <!-- Note -->
                             <label for="note">Note</label>
@@ -327,6 +331,25 @@
                             </button>
 
                             </form>
+
+                            <script>
+                            (function () {
+                                var input = document.getElementById('document');
+                                var maxBytes = 4 * 1024 * 1024;
+
+                                input.addEventListener('change', function () {
+                                    var file = input.files[0];
+                                    var message = '';
+                                    if (file && !/\.(pdf|docx?)$/i.test(file.name)) {
+                                        message = 'Please choose a PDF or Word document.';
+                                    } else if (file && file.size > maxBytes) {
+                                        message = 'That file is over 4 MB. Please choose a smaller one.';
+                                    }
+                                    input.setCustomValidity(message);
+                                    input.reportValidity();
+                                });
+                            })();
+                            </script>
                         </div>
                     </div>
                 </div>
