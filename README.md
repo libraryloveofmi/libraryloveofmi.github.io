@@ -1,2 +1,3 @@
-# libraryloveofmi.github.io
-Home of the Library Love of Michigan Website
+# thebookbridge.org
+
+Home of The Book Bridge website.
