@@ -31,11 +31,20 @@
         .fill-line { display:block; border-bottom:1px solid #333; min-height:30px; margin-bottom:4px; }
         .fill-label { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:#555; margin-bottom:14px; display:block; }
         .box-check { display:inline-block; width:14px; height:14px; border:1.5px solid #333; margin-right:6px; vertical-align:-2px; }
+        @page { size: letter; margin: 0.6in; }
         @media print {
             body > *:not(.auth-section) { display:none !important; }
             .auth-section .no-print { display:none !important; }
-            .auth-section { padding:0 !important; }
-            #print-area { border:none; padding:0; }
+            .auth-section, .auth-section .container, .auth-section .row, .auth-section [class*="col-"] { padding:0 !important; margin:0 !important; }
+            .auth-section .container { min-width:0 !important; width:100% !important; max-width:100% !important; }
+            .auth-section .row > [class*="col-lg-9"] { flex:0 0 100%; max-width:100%; }
+            .auth-section .row .row > [class*="col-6"] { padding-right:14px !important; }
+            #print-area { border:none; padding:0; font-size:13pt; line-height:1.5; }
+            #print-area h3 { font-size:26pt; }
+            #print-area h5 { font-size:16pt; margin-bottom:26pt !important; }
+            #print-area .fill-line { min-height:44px; margin-bottom:6px; }
+            #print-area .fill-label { font-size:9.5pt; margin-bottom:20px; }
+            #print-area p { margin-bottom:12pt; }
         }
     </style>
 </head>
