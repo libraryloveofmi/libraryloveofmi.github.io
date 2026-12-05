@@ -10011,3 +10011,15 @@ h6,
     border-color: #F14D5D;
     transform: translateY(0);
   }
+
+/* mobile-opt */
+@media (max-width: 575.98px) {
+    /* state cards were 600px tall (a full screen each) */
+    .courses-item { height: 360px; }
+    /* bigger tap targets in the footer and top bar */
+    .bg-dark.text-white-50 a, .container-fluid.bg-dark a { display: inline-block; padding: 8px 0; }
+    .bg-dark .fa-2x { font-size: 1.6em; }
+    .bg-dark a.text-white.mr-4 { padding: 8px 10px; margin-right: .5rem !important; }
+    .btn { min-height: 44px; }
+    .display-1 { font-size: 3.2rem; }
+}
